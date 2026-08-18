@@ -189,9 +189,7 @@ def get_video_train_data(video_data_path, video_feat_path):
     video_data = video_data[video_data['video_path'].map(lambda x: os.path.exists( x ))]
     video_data = video_data[video_data['Description'].map(lambda x: isinstance(x, str))]
     
-    unique_filenames = sorted(video_data['video_path'].unique())
-    train_data = video_data[video_data['video_path'].map(lambda x: x in unique_filenames)]
-    return train_data
+    return video_data
 
 def get_video_test_data(video_data_path, video_feat_path):
     video_data = pd.read_csv(video_data_path, sep=',')
@@ -201,9 +199,7 @@ def get_video_test_data(video_data_path, video_feat_path):
     video_data = video_data[video_data['video_path'].map(lambda x: os.path.exists( x ))]
     video_data = video_data[video_data['Description'].map(lambda x: isinstance(x, str))]
 
-    unique_filenames = sorted(video_data['video_path'].unique())
-    test_data = video_data[video_data['video_path'].map(lambda x: x in unique_filenames)]
-    return test_data
+    return video_data
 
 def preProBuildWordVocab(sentence_iterator, word_count_threshold=5):
     # borrowed this function from NeuralTalk
